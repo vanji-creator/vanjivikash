@@ -406,6 +406,49 @@ a  { color: inherit; }
 }
 .hero__lede em { font-style: italic; }
 
+/* A one-line dispatch above the hero: the newest thing, pointed at, not shown.
+   The post itself is embedded down in Notes, where writing belongs. */
+.dispatch {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 6px 14px;
+  margin: 0 0 40px; padding: 0 0 16px;
+  border-bottom: 1px solid var(--rule);
+  font: 400 14.5px/1.5 var(--sans);
+  color: var(--quiet);
+}
+.dispatch__tag {
+  padding: 3px 8px 2px;
+  border: 1px solid var(--edge);
+  font: 500 11px/1.3 var(--sans);
+  letter-spacing: .09em; text-transform: uppercase;
+  color: var(--ink);
+}
+.dispatch__text {
+  flex: 1 1 320px;
+  color: var(--ink); text-decoration: none;
+  font: 400 19px/1.35 var(--display); font-style: italic;
+}
+.dispatch__text:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.dispatch__jump {
+  color: var(--quiet); text-decoration: none; white-space: nowrap;
+  border-bottom: 1px solid var(--under);
+}
+.dispatch__jump:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* The embedded post sits in a quiet frame — LinkedIn draws its own white
+   card, so on the dark theme the frame is what keeps it from floating. */
+.post { margin: 8px 0 36px; }
+.post__frame {
+  max-width: 504px;
+  padding: 10px;
+  background: var(--raise);
+  border: 1px solid var(--rule);
+}
+.post__frame iframe {
+  display: block; width: 100%; height: 399px;
+  border: 0; background: #fff;
+}
+
 /* the drop cap, from 1c */
 .dropcap::first-letter {
   float: left;
@@ -878,6 +921,10 @@ tbody tr:last-child td { border-bottom: 1px solid var(--rule); }
   .shelf li { grid-template-columns: 1fr; }
   .ph__box { padding: 16px; }
   .ph__brief { font-size: 13.5px; }
+  .dispatch { margin-bottom: 32px; }
+  .dispatch__text { font-size: 17.5px; flex-basis: 100%; }
+  .post__frame { padding: 6px; }
+  .post__frame iframe { height: 460px; }
 }
 
 @media (max-width: 420px) {
