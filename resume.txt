@@ -8,25 +8,31 @@ SUMMARY
   first, then measured improvement. Shipped an on-device URL classifier to the Chrome
   Web Store (98.6% accuracy, 0.3% FPR) and built a cross-lingual RAG system whose
   retrieval accuracy went from 44 to 97 out of 100 on a hand-built golden set across
-  seven independently measured changes. ~2 years production engineering on Government
-  of India platforms serving 2,500+ users in Python/FastAPI, React and PostgreSQL.
+  seven independently measured changes. ~2.5 years of production Python, PostgreSQL and
+  Linux engineering on a national Government of India platform (~3,100 users).
 
 EXPERIENCE
   Centre for Development of Advanced Computing (C-DAC), Chennai
   Software Engineer / AI Engineer · Jul 2024 – Present
-  - Built the Python/FastAPI backend for the Supply Order Monitoring Portal, a national
-    system serving 2,500+ users, including the analytics layer for delivery-delay
-    prediction, demand forecasting and defaulter identification.
-  - Architected and shipped React/Next.js front-ends for two further production portals,
-    and designed the data-exchange interface to an external inventory and logistics
-    system — record mapping, API contract, error handling and reconciliation.
-  - Planned and executed test strategy across the stack: automated pytest and Jest unit
-    tests, user-acceptance testing with client stakeholders, and load testing.
+  - Engineer on a national Government of India defence supply-order monitoring platform
+    (Python, PostgreSQL, Apache, Linux, on-premise) tracking ~24,000 supply orders for
+    ~3,100 users across 12 role-based groups.
+  - Diagnosed recurring production outages as database-connection exhaustion under
+    long-polling load; re-architected serving into a multi-worker setup with a dedicated
+    long-polling process, request and memory limits, and an auto-restarting systemd
+    service, ending manual restarts.
+  - Designed and built a bulk order-ingestion pipeline for an external procurement
+    system: Excel parsing, multi-item orders and lots, a review workflow, role-based
+    access rules, and validation against 12 master tables with guided correction; sized
+    for 500 orders/day, now in client UAT.
+  - Profiled ~17,500 order records, found 133 near-duplicate order-number groups and
+    duplicate master records, and defined normalised de-duplication and data-quality
+    rules for the client.
   - Led security hardening — closed 25+ critical VAPT findings (XSS, CSRF, clickjacking)
     and implemented HSTS, CSP and SSL/TLS controls, earning CERT-In "Safe to Host"
-    certification and cutting the assessed risk score by 85%.
-  - Owned CI/CD and production release engineering on on-premise Linux/Apache
-    infrastructure, sustaining 99.9% uptime across the portal estate.
+    certification and cutting the assessed risk score by 85%; answered a CERT-In
+    critical RCE advisory with an evidence-backed action report; built a SHA-256
+    integrity manifest of the 28K-file codebase for audit.
 
 PROJECTS
   Kural RAG — Cross-Lingual Retrieval over Classical Tamil

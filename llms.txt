@@ -1,8 +1,8 @@
 # Vanchi Vikash P M
 
 > Engineer building applied ML and retrieval systems end to end — evaluation harness
-> first, then measured improvement. Software Engineer at C-DAC Chennai, owning the
-> backend, security posture and release engineering for a national platform.
+> first, then measured improvement. Software Engineer at C-DAC Chennai on a national
+> Government of India platform: reliability, data ingestion and security hardening.
 > Looking for applied ML and ML-engineering work.
 
 ## Identity
@@ -19,13 +19,21 @@
 - Title: Software Engineer / AI Engineer
 - Org: Centre for Development of Advanced Computing (C-DAC), Chennai
 - Start: July 2024
-- Scope: Python/FastAPI backend and analytics layer for the Supply Order Monitoring
-  Portal, a national platform serving 2,500+ users — delivery-delay prediction, demand
-  forecasting, defaulter identification. React/Next.js front-ends for two further
-  production portals, plus the data-exchange interface to an external logistics system.
-  Led security hardening: 25+ critical VAPT findings closed, HSTS/CSP/SSL-TLS controls,
-  CERT-In "Safe to Host" certification, 85% reduction in assessed risk score. Owns CI/CD
-  and release engineering on on-premise Linux/Apache at 99.9% uptime.
+- Scope: Engineer on a national Government of India defence supply-order monitoring
+  platform (Python, PostgreSQL, Apache, Linux, on-premise) tracking ~24,000 supply
+  orders for ~3,100 users across 12 role-based groups. Diagnosed recurring production
+  outages as database-connection exhaustion under long-polling load and re-architected
+  serving (multi-worker setup, dedicated long-polling process, request and memory
+  limits, auto-restarting systemd service), ending manual restarts. Designed and built
+  a bulk order-ingestion pipeline for an external procurement system (Excel parsing,
+  multi-item orders and lots, review workflow, role-based access rules, validation
+  against 12 master tables with guided correction; sized for 500 orders/day, in client
+  UAT). Profiled ~17,500 order records (133 near-duplicate order-number groups,
+  duplicate master records) and defined normalised de-duplication and data-quality
+  rules. Led security hardening: 25+ critical VAPT findings closed, HSTS/CSP/SSL-TLS
+  controls, CERT-In "Safe to Host" certification, 85% reduction in assessed risk score;
+  answered a CERT-In critical RCE advisory with an evidence-backed action report; built
+  a SHA-256 integrity manifest of the 28K-file codebase for audit.
 
 ## Education
 - Degree: B.Tech, Computer Science and Engineering
@@ -104,10 +112,11 @@
   Chrome Web Store: https://chromewebstore.google.com/detail/ebnadedjcjlnhbdcfogbglecfoimhmom
   Source: https://github.com/vanji-creator/linkguard
 
-- Supply Order Monitoring Portal (C-DAC, 2024–): National platform for delivery-delay
-  prediction, demand forecasting and defaulter identification. FastAPI backend and
-  analytics layer, external logistics data-exchange interface, security hardening and
-  release engineering. 2,500+ users, 99.9% uptime, CERT-In "Safe to Host".
+- Supply Order Monitoring Portal (C-DAC, 2024–): National Government of India defence
+  supply-order monitoring platform (Python, PostgreSQL, Apache, Linux, on-premise).
+  Ended recurring outages by re-architecting serving, built a bulk order-ingestion
+  pipeline with data-quality rules, led security hardening. ~3,100 users, ~24,000
+  supply orders tracked, 25+ critical VAPT findings closed, CERT-In "Safe to Host".
 
 - Text Explainer / gExplain (Oct–Nov 2025): Chrome extension that explains selected text
   in place, with universal site compatibility including Gmail, GitHub and nested iframes.

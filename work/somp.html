@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Supply Order Monitoring Portal — Vanchi Vikash P M</title>
 <link rel="canonical" href="https://vanjivikash.vercel.app/work/somp.html"/>
-<meta name="description" content="A national platform at C-DAC Chennai serving 2,500+ users: FastAPI backend, analytics layer, external logistics integration, security hardening and release engineering."/>
+<meta name="description" content="A national Government of India defence supply-order monitoring platform at C-DAC Chennai: ~24,000 supply orders, ~3,100 users. Fixing recurring outages, a bulk order-ingestion pipeline, data-quality work and security hardening."/>
 <script>
 try {
   var t = localStorage.getItem("ledger.theme");
@@ -34,7 +34,8 @@ try {
     <p class="ident__role">Applied ML and retrieval.<br>Chennai, India.</p>
     <nav class="ident__nav" aria-label="On this page">
       <a class="ident__back" href="/work/">All work</a>
-      <a href="#does">What it does</a>
+      <a href="#outages">Ending the restarts</a>
+      <a href="#ingestion">Getting orders in</a>
       <a href="#cleared">Getting it cleared to run</a>
       <a href="#why">Why it is here</a>
     </nav>
@@ -73,8 +74,12 @@ try {
 
       <div class="scoreboard">
         <div>
-          <div class="score__value">2,500<span class="unit">+</span></div>
-          <div class="score__label">Users on the live system</div>
+          <div class="score__value"><span class="unit">~</span>3,100</div>
+          <div class="score__label">Users across 12 role-based groups</div>
+        </div>
+        <div>
+          <div class="score__value"><span class="unit">~</span>24,000</div>
+          <div class="score__label">Supply orders tracked</div>
         </div>
         <div>
           <div class="score__value">25<span class="unit">+</span></div>
@@ -84,32 +89,34 @@ try {
           <div class="score__value">85<span class="unit">%</span></div>
           <div class="score__label">Reduction in assessed risk score</div>
         </div>
-        <div>
-          <div class="score__value">99.9<span class="unit">%</span></div>
-          <div class="score__label">Uptime across the portal estate</div>
-        </div>
       </div>
     </div>
 
     <section class="section">
       <div class="column">
-        <p class="lede dropcap">A national platform for the Government of India that tracks supply orders and predicts where they will go wrong. I own the Python and FastAPI backend, the analytics layer, the interface to an external logistics system, and the release engineering that puts it on on-premise infrastructure.</p>
+        <p class="lede dropcap">A national Government of India platform for monitoring defence supply orders. It tracks about 24,000 supply orders for about 3,100 users across 12 role-based groups, and runs on-premise on Python, PostgreSQL, Apache and Linux. My work on it has been keeping it up, getting data into it cleanly, and getting it through security audit.</p>
 
-        <h2 id="does">What it does</h2>
+        <h2 id="outages">Ending the restarts</h2>
 
-        <p>The analytics layer covers delivery-delay prediction, demand forecasting and defaulter identification — the three questions the people running the estate actually ask. Two further production portals were built alongside it in React and Next.js.</p>
+        <p>The platform had recurring production outages, and the fix in place was a manual restart. I traced them to database-connection exhaustion under long-polling load: long-lived polling requests were holding connections the rest of the application needed.</p>
 
-        <p>I designed the data-exchange interface that connects the portal to an external inventory and logistics system: record mapping, API contract, error handling and reconciliation. Most of the difficulty in that work is not the transport — it is agreeing what a record means when two systems disagree about it, and deciding what happens to the ones that will not reconcile.</p>
+        <p>I re-architected how the application is served: multiple workers for ordinary requests, a dedicated process for long-polling, request and memory limits on the workers, and a systemd service that restarts itself if it fails. The manual restarts stopped.</p>
 
         <aside class="note">
           <p>This is the only project here I cannot show. It is a government system, so there are no screenshots on this page and there will not be any.</p>
         </aside>
+
+        <h2 id="ingestion">Getting orders in</h2>
+
+        <p>I designed and built a bulk order-ingestion pipeline for orders coming from an external procurement system. It parses Excel files, handles orders with multiple items and lots, routes them through a review workflow under role-based access rules, and validates every record against 12 master tables, guiding the user through corrections instead of rejecting the file. It is sized for 500 orders a day and is now in client user-acceptance testing.</p>
+
+        <p>Before trusting the data, I profiled about 17,500 existing order records. That turned up 133 groups of near-duplicate order numbers and duplicate master records, and I defined normalised de-duplication and data-quality rules for the client from what I found.</p>
       </div>
 
       <figure class="wide">
         <div class="ph__box" style="--ar: 16 / 9">
           <span class="ph__size">1616 × 909 · export 2× · architecture diagram</span>
-          <span class="ph__brief">The system in one figure: browsers → Next.js portals → FastAPI service → PostgreSQL, with the analytics layer branching off and the data-exchange interface reaching an external inventory and logistics system. Mark the reconciliation path, and mark where the security controls sit. Abstract shapes only — no real screens, no real data.</span>
+          <span class="ph__brief">The system in one figure: browsers → Apache → Python application workers, with a separate long-polling process → PostgreSQL, and the bulk Excel ingestion path from an external procurement system. Mark the validation path, and mark where the security controls sit. Abstract shapes only — no real screens, no real data.</span>
         </div>
         <figcaption>Drawn from the architecture, not from the screens. Nothing here reveals the system's contents.</figcaption>
       </figure>
@@ -124,13 +131,13 @@ try {
           <p>Reduction in the assessed risk score. The certification is the gate: without it the platform does not go to production, regardless of whether the features are finished.</p>
         </aside>
 
-        <p>Test strategy ran across the stack before rollout: automated pytest and Jest unit tests, user-acceptance testing with the client stakeholders, and load testing. CI/CD and production release engineering on on-premise Linux and Apache have sustained 99.9% uptime across the portal estate.</p>
+        <p>The audit work did not stop at certification. When CERT-In issued a critical remote-code-execution advisory, I answered it with an evidence-backed action report. For audit, I built a SHA-256 integrity manifest of the codebase — about 28,000 files — so that any change to a file can be detected.</p>
 
         <h2 id="why">Why it is here</h2>
 
-        <p>It is the least glamorous thing on this site and the one that taught me the most about shipping. The ML work on the other two projects is more interesting to read about; this is where I learned what it costs to keep something running for people who did not choose to use it, on infrastructure I do not get to replace, under an audit that does not care how elegant the code is.</p>
+        <p>It is the least glamorous thing on this site and the one that taught me the most about shipping. The ML work on the other projects is more interesting to read about; this is where I learned what it costs to keep something running for people who did not choose to use it, on infrastructure I do not get to replace, under an audit that does not care how elegant the code is.</p>
 
-        <p>It is also where the habits on the rest of this site came from. Structured logging, request tracing, graceful degradation and a real test strategy are not things I picked up from a course — they are what a national system demands when something goes wrong at four in the afternoon and 2,500 people notice.</p>
+        <p>It is also where the habits on the rest of this site came from: find the cause before the fix, look at the data before trusting it, and leave evidence behind. Those are what a national system demands when something goes wrong in the middle of the day and 3,100 people notice.</p>
 
         <a class="backlink" href="/work/">← All work</a>
       </div>
