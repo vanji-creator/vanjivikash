@@ -35,9 +35,9 @@ try {
     <nav class="ident__nav" aria-label="On this page">
       <a class="ident__back" href="/">Home</a>
       <a href="#building">Building</a>
+      <a href="#kural">Kural RAG</a>
       <a href="#reading">Reading</a>
-      <a href="#stuck">Stuck on</a>
-      <a href="#next">Next</a>
+      <a href="#open">Left open</a>
     </nav>
     <p class="ident__label">Elsewhere</p>
     <div class="ident__links">
@@ -69,7 +69,7 @@ try {
   <main class="sheet" id="main">
 
     <div class="page-head">
-      <p class="page-head__kicker">Now · updated 6 August 2026</p>
+      <p class="page-head__kicker">Now · updated 5 December 2026</p>
       <h1>What I'm actually doing this month</h1>
       <p class="page-head__sub">Dated, so you can tell how stale it is. If the date is old, so is the page.</p>
     </div>
@@ -78,13 +78,13 @@ try {
       <div class="column">
         <h2 id="building">Building</h2>
 
-        <p class="dropcap">Answer generation for Kural RAG. The retrieval half is finished and scored; the generation half is wired end to end with every citation checked against the verses the model was actually handed, but it has not been attacked yet — no adversarial pass, no deliberate feeding of wrong verses, no hunt for invented citations at scale. Until that runs it is not going in front of anyone.</p>
+        <p class="dropcap">A new project. I will write about it here when there is something measured to show, and not before.</p>
 
-        <aside class="note">
-          <p>The honest description, and the one used everywhere on this site: citation-checked, but not yet adversarially tested.</p>
-        </aside>
+        <p>Alongside it, interview preparation: working through the NeetCode 250 list, currently on dynamic programming.</p>
 
-        <p>Behind that, the reranker needs to be quantized so it can serve from a CPU. The rule I set before starting is that it ships only if it answers all 233 benchmark questions identically — speed bought at the cost of accuracy is not a trade this project makes.</p>
+        <h2 id="kural">Kural RAG, finished for now</h2>
+
+        <p>My last project. Retrieval is finished and scored, and the <a class="link" href="/work/kural-rag.html">case study</a> has every number. Generation works end to end and every citation is checked against the verses the model was handed, but it has not been attacked yet. The honest description stays the same: citation-checked, but not yet adversarially tested.</p>
 
         <h2 id="reading">Reading</h2>
 
@@ -137,26 +137,14 @@ try {
 
         <p class="dim">Re-reading the attention paper is different now that I have built something that retrieves. The first time it was a diagram; this time it is a set of decisions I have had to make badly before making well.</p>
 
-        <h2 id="stuck">Stuck on</h2>
+        <h2 id="open">Left open on Kural RAG</h2>
 
-        <p>Calibration. Kural RAG's scores cannot yet separate a question the book answers from one it does not — 14 of 15 deliberately off-topic questions score exactly 0.000, but so does at least one genuine question. A refusal floor set anywhere useful would turn away four real questions to catch one fake, which is a worse trade than refusing nothing.</p>
-
-        <aside class="note">
-          <span class="note__value">calibrated: false</span>
-          <p>Travels all the way to the browser. The interface refuses to claim confidence rather than inventing a threshold the measurement does not support.</p>
-        </aside>
-
-        <p>The other open one is measuring citation validity. It needs a judge, and the three judges I compared on 113 claims disagreed too much to trust — one of them called a word-for-word quote unsupported. Finishing the human worksheet is the unglamorous fix, and it is the next thing after the breaking tests.</p>
-
-        <h2 id="next">Next</h2>
-
-        <ol>
-          <li>Adversarial tests against the generator, before anybody sees it.</li>
-          <li>Quantize the reranker, at proven-zero accuracy cost or not at all.</li>
-          <li>Host it — the target is under ₹700 a month, with a spending cap and per-IP rate limiting.</li>
-          <li>Grow the test set. The golden set is at 97 of 100, so it can no longer tell a real improvement from none. The ruler needs to grow, not the model.</li>
-          <li>Write the three pieces listed on the <a class="link" href="/#notes">home page</a>.</li>
-        </ol>
+        <ul>
+          <li>Calibration. The scores cannot yet separate a question the book answers from one it does not, so the interface refuses to claim confidence.</li>
+          <li>Citation validity is unmeasured. Three LLM judges disagreed too much on 113 claims to trust any of them; human labels are the fix.</li>
+          <li>Adversarial tests on the generator, then hosting under ₹700 a month with a spending cap.</li>
+          <li>A fresh test set. The golden set sits at 97 of 100, so it can no longer show a real improvement.</li>
+        </ul>
 
         <a class="backlink" href="/">← Home</a>
       </div>

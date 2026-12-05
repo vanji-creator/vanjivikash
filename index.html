@@ -107,7 +107,7 @@ try {
     </nav>
 
     <p class="ident__label">Currently</p>
-    <p class="ident__now">Answer generation for Kural RAG. Retrieval is scored; generation isn't trustworthy yet.</p>
+    <p class="ident__now">A new project, shared when it is ready. Last finished: <a class="link" href="/work/kural-rag.html">Kural RAG</a>.</p>
 
     <div class="ident__links">
       <a href="https://github.com/vanji-creator" target="_blank" rel="noopener">GitHub</a>
@@ -153,7 +153,7 @@ try {
           <p>Questions, labelled by hand, then frozen. Nothing was tuned against anything else.</p>
         </aside>
 
-        <p>It is a slow way to begin and it has paid for itself every time. Retrieval accuracy on that project went from 44 to 97 out of 100 across six changes, and I can tell you which change did what, because each one was measured on its own and tested for significance rather than eyeballed. It also meant I had to <a class="link" href="/work/kural-rag.html#declined">decline a fifteen-point improvement</a> that landed at p&nbsp;=&nbsp;0.0534.</p>
+        <p>It is a slow way to begin and it has paid for itself every time. Retrieval accuracy on that project went from 44 to 97 out of 100 across seven changes, and I can tell you which change did what, because each one was measured on its own and tested for significance rather than eyeballed. It also meant I had to <a class="link" href="/work/kural-rag.html#declined">decline a fifteen-point improvement</a> that landed at p&nbsp;=&nbsp;0.0534.</p>
 
         <aside class="note">
           <span class="note__value">p = 0.0534</span>
@@ -193,7 +193,7 @@ try {
         <div class="evidence">
           <div>
             <p class="evidence__k">How each gain was verified</p>
-            <p class="evidence__v">McNemar's exact test on all six changes, measured independently</p>
+            <p class="evidence__v">McNemar's exact test on all seven changes, measured independently</p>
           </div>
           <div>
             <p class="evidence__k">What I declined to claim</p>
@@ -212,11 +212,11 @@ try {
           <span class="work__title">Clikk</span>
           <span class="work__sub">On-device malicious URL detection</span>
         </div>
-        <p class="work__blurb">On the Chrome Web Store. Screens links for phishing and malware before they open, with the classifier running on-device so most URLs never leave the browser. I audited the public training data against primary threat feeds, found mislabelled entries in a widely used dataset, and rebuilt the training set from scratch.</p>
+        <p class="work__blurb">On the Chrome Web Store. Screens links for phishing and malware before they open, with the classifier running on-device so most URLs never leave the browser. I found that two popular public datasets gave opposite labels to almost every URL they shared, trusted neither, and rebuilt the training set from primary threat feeds.</p>
         <div class="evidence">
           <div>
             <p class="evidence__k">How it was evaluated</p>
-            <p class="evidence__v">Domain-grouped splits — 98.6% accuracy at 0.3% false positives</p>
+            <p class="evidence__v">Hostname-grouped splits — 98.6% accuracy at 0.3% false positives</p>
           </div>
           <div>
             <p class="evidence__k">What I threw away</p>
@@ -253,13 +253,9 @@ try {
         <span class="work__more">Read the case study →</span>
       </a>
 
-      <p class="quiet-intro">Earlier, and still online. Web work rather than ML — I have no evaluation numbers for these, so there are none here.</p>
-
-      <p class="entry"><b>Chatflow</b> — a dual-mode red-team platform: a live web terminal and a visual flow builder over the same engine, with a WebSocket backend that orchestrates Nmap, Nuclei and Gobuster and parses their raw output into structured findings. <a class="link" href="https://chat-flow-app.vercel.app/" target="_blank" rel="noopener">Live</a></p>
+      <p class="quiet-intro">Earlier, and still online. Web work rather than ML — I have no evaluation numbers for it, so there are none here.</p>
 
       <p class="entry"><b>Text Explainer</b> — a Chrome extension that explains any selected text in place, built to survive the awkward cases: Gmail, GitHub, nested iframes, and single-page apps that never reload. <a class="link" href="https://gexplain.vercel.app/" target="_blank" rel="noopener">Live</a></p>
-
-      <p class="entry"><b>MyStream</b> — a YouTube Data API client with debounced search, cached autocomplete and a polling-based live chat. The first thing I built that had to stay responsive while the network did not. <a class="link" href="https://mystream-sigma.vercel.app/" target="_blank" rel="noopener">Live</a></p>
 
       <p class="entry" style="margin-top:28px"><a class="link" href="/work/">All work, with what each one measured →</a></p>
     </section>

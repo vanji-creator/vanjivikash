@@ -1,6 +1,6 @@
 VANCHI VIKASH P M
 Software Engineer · Full-Stack | Applied ML | Security
-Chennai, Tamil Nadu · +91 6382285582 · vikashvanchi@gmail.com
+Chennai, Tamil Nadu · vikashvanchi@gmail.com
 https://vanjivikash.vercel.app · linkedin.com/in/vanjivikash · github.com/vanji-creator
 
 SUMMARY
@@ -8,7 +8,7 @@ SUMMARY
   first, then measured improvement. Shipped an on-device URL classifier to the Chrome
   Web Store (98.6% accuracy, 0.3% FPR) and built a cross-lingual RAG system whose
   retrieval accuracy went from 44 to 97 out of 100 on a hand-built golden set across
-  six independently measured changes. ~2 years production engineering on Government
+  seven independently measured changes. ~2 years production engineering on Government
   of India platforms serving 2,500+ users in Python/FastAPI, React and PostgreSQL.
 
 EXPERIENCE
@@ -33,7 +33,7 @@ PROJECTS
   Python, sentence-transformers, LaBSE, FastAPI, Next.js, TypeScript
   - Answers plain-English questions from 1,330 classical Tamil verses and cites the
     specific verses behind every claim.
-  - Retrieval accuracy 44 -> 97 out of 100 on a hand-labelled golden set across six
+  - Retrieval accuracy 44 -> 97 out of 100 on a hand-labelled golden set across seven
     independently measured changes, each verified with McNemar's exact test.
   - On the combined 233-question set: a correct verse appears in the five shown for
     78% of questions, and the first verse shown is correct for 56%. Both numbers are
@@ -60,33 +60,22 @@ PROJECTS
     they open, with the classifier running on-device so most URLs never leave the browser.
   - Discarded a fine-tuned SecureBERT implementation after evaluation showed it had
     learned dataset shortcuts rather than URL structure and degraded on unseen domains.
-  - Audited public training data against primary threat feeds, found systematically
-    incorrect labels in a widely used Kaggle dataset (48,009 phishing->benign and
-    47,903 benign->phishing swaps), and rebuilt the training set from URLhaus,
-    OpenPhish and ThreatFox.
+  - Cross-checked a widely used Kaggle URL dataset against a second public dataset
+    and found near-total, symmetric label disagreement (48,009 phishing->benign vs
+    47,903 benign->phishing - the signature of inverted labels), so rebuilt the
+    training set from URLhaus, OpenPhish and ThreatFox.
   - Shipped a TF-IDF character n-gram (3-5) + logistic regression pipeline chosen
     against real deployment constraints — offline, lightweight, in-browser: 98.6%
-    accuracy at 0.3% FPR under domain-grouped evaluation, ~0.2 ms per URL.
+    accuracy at 0.3% FPR under hostname-grouped evaluation, ~0.2 ms per URL.
   - Reimplemented inference in dependency-free JavaScript and verified it against the
     Python pipeline across all 5,249 test URLs — identical predictions, identical
     confusion matrix, max probability difference under 1e-7.
-
-  Chatflow — Red-Team Orchestration Platform · Nov 2025
-  TypeScript, React, Node.js, Socket.IO, Docker · chat-flow-app.vercel.app
-  - Dual-mode platform combining a real-time web terminal and a visual flow builder,
-    with a low-latency WebSocket backend orchestrating Nmap, Nuclei and Gobuster and
-    parsing raw stdout into structured findings.
 
   Text Explainer (gExplain) — Chrome Extension · Oct–Nov 2025
   JavaScript (ES6+), Gemini API, Chrome APIs · gexplain.vercel.app
   - Explains selected text in place with universal site compatibility, including Gmail,
     GitHub and nested iframes; content-script injection with all-frames support and
     SPA navigation detection via the webNavigation API.
-
-  MyStream — Video Streaming Client · Apr–May 2024
-  React, Redux Toolkit, Tailwind, React Router · mystream-sigma.vercel.app
-  - YouTube Data API client with debounced search, cached autocomplete, and a
-    polling-based live chat.
 
 SKILLS
   ML & Retrieval      PyTorch, HuggingFace Transformers, sentence-transformers,

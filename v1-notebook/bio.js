@@ -7,7 +7,7 @@ window.BIO = {
   trajectory: "Fullstack → ML/AI",
   location: "Chennai, India",
   email: "vikashvanchi@gmail.com",
-  phone: "+91 6382285582",
+  phone: "",
   site: "https://vanjivikash.vercel.app",
   github: "https://github.com/vanji-creator",
   leetcode: "https://leetcode.com/u/vanjivikash",

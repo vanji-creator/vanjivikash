@@ -10,7 +10,6 @@
 - Role: Software Engineer — Full-Stack, Applied ML, Security
 - Location: Chennai, Tamil Nadu, India
 - Email: vikashvanchi@gmail.com
-- Phone: +91 6382285582
 - Website: https://vanjivikash.vercel.app
 - GitHub: https://github.com/vanji-creator
 - LinkedIn: https://www.linkedin.com/in/vanjivikash
@@ -56,7 +55,7 @@
   Tamil or Thanglish questions from the 1,330 verses of the Thirukkural and cites the
   specific verses behind every claim; a citation the model invents is dropped before
   display and logged. Retrieval accuracy went from 44 to 97 out of 100 on a hand-built
-  100-question golden set across six independently measured changes, each verified with
+  100-question golden set across seven independently measured changes, each verified with
   McNemar's exact test. On the combined 233-question set a correct verse appears in the
   five shown for 78% of questions (182/233) and the first verse shown is correct for 56%
   (131/233) — these two numbers are always reported together, because quoting only the
@@ -83,14 +82,14 @@
   evaluation showed it had learned dataset shortcuts rather than URL structure and
   degraded on unseen domains. The shipped model is TF-IDF character n-grams (3-5) +
   logistic regression, chosen deliberately small for a browser service worker — offline,
-  zero dependencies, ~0.2 ms per URL. Domain-grouped evaluation, so no domain appears on
+  zero dependencies, ~0.2 ms per URL. Hostname-grouped evaluation, so no hostname appears on
   both sides: 98.6% accuracy at a 0.3% false-positive rate. Weights exported to a 1.7 MB
   sha256-fingerprinted JSON artifact and reimplemented in dependency-free JavaScript;
   Python<->JS parity verified across the full 5,249-URL test set — identical predictions,
-  identical confusion matrix, worst probability difference under 1e-7. Also caught and
-  documented a poisoned public Kaggle dataset via statistical forensics (48,009
-  phishing->benign vs 47,903 benign->phishing label swaps) and rebuilt the training set
-  from primary threat feeds. Solo developer: product, ML pipeline, extension, deployment.
+  identical confusion matrix, worst probability difference under 1e-7. Also cross-checked a
+  widely used Kaggle dataset against a second public dataset and found near-total,
+  symmetric label disagreement (48,009 phishing->benign vs 47,903 benign->phishing - the
+  signature of inverted labels), so rebuilt the training set from primary threat feeds. Solo developer: product, ML pipeline, extension, deployment.
   Chrome Web Store: https://chromewebstore.google.com/detail/ebnadedjcjlnhbdcfogbglecfoimhmom
   Source: https://github.com/vanji-creator/linkguard
 
@@ -99,20 +98,11 @@
   analytics layer, external logistics data-exchange interface, security hardening and
   release engineering. 2,500+ users, 99.9% uptime, CERT-In "Safe to Host".
 
-- Chatflow (Nov 2025): Dual-mode red-team orchestration platform combining a real-time
-  web terminal and a visual flow builder. Low-latency WebSocket backend orchestrates
-  Nmap, Nuclei and Gobuster and parses raw stdout into structured findings.
-  Stack: TypeScript, React, Node.js, Socket.IO, Docker. Live: https://chat-flow-app.vercel.app
-
 - Text Explainer / gExplain (Oct–Nov 2025): Chrome extension that explains selected text
   in place, with universal site compatibility including Gmail, GitHub and nested iframes.
   Content-script injection with all-frames support and SPA navigation detection via the
   webNavigation API; Google Gemini API with error handling and rate limiting.
   Stack: JavaScript (ES6+), Gemini API, Chrome APIs. Live: https://gexplain.vercel.app
-
-- MyStream (Apr–May 2024): YouTube Data API client with debounced search, cached
-  autocomplete and a polling-based live chat.
-  Stack: React, Redux Toolkit, Tailwind, React Router. Live: https://mystream-sigma.vercel.app
 
 ## Currently learning
 - Deep Learning (Goodfellow, Bengio, Courville)

@@ -81,7 +81,7 @@ try {
     <section class="section">
       <div class="column">
         <p class="lede">Engineer building applied ML and retrieval systems end to end — evaluation harness first, then measured improvement. About two years of production engineering on Government of India platforms serving 2,500+ users.</p>
-        <p class="dim">Reach me at <a class="link" href="mailto:vikashvanchi@gmail.com">vikashvanchi@gmail.com</a> or +91 6382285582.</p>
+        <p class="dim">Reach me at <a class="link" href="mailto:vikashvanchi@gmail.com">vikashvanchi@gmail.com</a>.</p>
       </div>
 
       <h2 class="section-head" id="experience">Experience</h2>
@@ -114,7 +114,7 @@ try {
           <p class="cv__where">Cross-lingual retrieval over classical Tamil · Python, sentence-transformers, LaBSE, FastAPI, Next.js</p>
           <ul class="cv__list">
             <li>Answers plain-English questions from 1,330 classical Tamil verses and cites the specific verses behind every claim.</li>
-            <li>Retrieval accuracy 44 → 97 out of 100 on a hand-labelled golden set across six independently measured changes, each verified with McNemar's exact test.</li>
+            <li>Retrieval accuracy 44 → 97 out of 100 on a hand-labelled golden set across seven independently measured changes, each verified with McNemar's exact test.</li>
             <li>On the combined 233-question set: a correct verse appears in the five shown for 78%, and the first verse shown is correct for 56%. Both numbers reported together — quoting only the higher one misstates what a user sees.</li>
             <li>Hand-labelled the 233-question evaluation harness before any optimisation, then validated every change against it — and declined a 15-point improvement that landed at p = 0.0534 rather than claim it.</li>
             <li>Hybrid retrieval combining LaBSE dense embeddings with a from-scratch BM25 index, cross-encoder reranking over the top 50, chapter-level signal blending, and HyDE query rewriting.</li>
@@ -132,20 +132,9 @@ try {
           <ul class="cv__list">
             <li>Published on the Chrome Web Store; screens links for phishing and malware before they open, with the classifier running on-device so most URLs never leave the browser.</li>
             <li>Discarded a fine-tuned SecureBERT implementation after evaluation showed it had learned dataset shortcuts rather than URL structure and degraded on unseen domains.</li>
-            <li>Audited public training data against primary threat feeds, found systematically incorrect labels in a widely used Kaggle dataset (48,009 phishing→benign and 47,903 benign→phishing swaps), and rebuilt the training set from URLhaus, OpenPhish and ThreatFox.</li>
-            <li>Shipped a TF-IDF character n-gram (3–5) + logistic regression pipeline chosen against real deployment constraints — offline, lightweight, in-browser: 98.6% accuracy at 0.3% FPR under domain-grouped evaluation, ~0.2 ms per URL.</li>
+            <li>Cross-checked a widely used Kaggle URL dataset against a second public dataset and found near-total, symmetric label disagreement (48,009 phishing→benign vs 47,903 benign→phishing — the signature of inverted labels), so rebuilt the training set from URLhaus, OpenPhish and ThreatFox.</li>
+            <li>Shipped a TF-IDF character n-gram (3–5) + logistic regression pipeline chosen against real deployment constraints — offline, lightweight, in-browser: 98.6% accuracy at 0.3% FPR under hostname-grouped evaluation, ~0.2 ms per URL.</li>
             <li>Reimplemented inference in dependency-free JavaScript and verified it against the Python pipeline across all 5,249 test URLs — identical predictions, identical confusion matrix, max probability difference under 1e-7.</li>
-          </ul>
-        </div>
-
-        <div class="cv__block">
-          <div class="cv__head">
-            <span class="cv__what">Chatflow</span>
-            <span class="cv__when">Nov 2025</span>
-          </div>
-          <p class="cv__where">Red-team orchestration platform · TypeScript, React, Node.js, Socket.IO, Docker</p>
-          <ul class="cv__list">
-            <li>Dual-mode platform combining a real-time web terminal and a visual flow builder, with a low-latency WebSocket backend orchestrating Nmap, Nuclei and Gobuster and parsing raw stdout into structured findings.</li>
           </ul>
         </div>
 
@@ -157,17 +146,6 @@ try {
           <p class="cv__where">Chrome extension · JavaScript (ES6+), Gemini API, Chrome APIs</p>
           <ul class="cv__list">
             <li>Explains selected text in place with universal site compatibility, including Gmail, GitHub and nested iframes; content-script injection with all-frames support and SPA navigation detection via the webNavigation API.</li>
-          </ul>
-        </div>
-
-        <div class="cv__block">
-          <div class="cv__head">
-            <span class="cv__what">MyStream</span>
-            <span class="cv__when">Apr–May 2024</span>
-          </div>
-          <p class="cv__where">Video streaming client · React, Redux Toolkit, Tailwind, React Router</p>
-          <ul class="cv__list">
-            <li>YouTube Data API client with debounced search, cached autocomplete, and a polling-based live chat.</li>
           </ul>
         </div>
       </div>

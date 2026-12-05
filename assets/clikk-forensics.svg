@@ -10,9 +10,9 @@
         </defs>
 
         <text x="120" y="60" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 34px; font-weight: 600;">Almost perfectly symmetric disagreement</text>
-        <text x="120" y="98" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 26px; opacity: 0.55;">a widely-used public Kaggle malicious-URL dataset, cross-checked against URLhaus, OpenPhish and ThreatFox</text>
+        <text x="120" y="98" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 26px; opacity: 0.55;">a widely-used public Kaggle malicious-URL dataset, cross-checked against a second public dataset (PhishStorm)</text>
 
-        <text x="120" y="164" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 26px; opacity: 0.65;">the overlap between the dataset and the feeds</text>
+        <text x="120" y="164" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 26px; opacity: 0.65;">the overlap between the two datasets</text>
         <rect x="120" y="182" width="1370" height="34" style="fill: url(&quot;#f5a&quot;); stroke: currentcolor; stroke-width: 2;"/>
         <rect x="1490" y="182" width="6" height="34" style="fill: currentcolor; stroke: currentcolor; stroke-width: 2;"/>
         <path d="M1493,216 V240" style="stroke: currentcolor; stroke-width: 1.2;"/>
@@ -24,12 +24,12 @@
         <rect x="120" y="330" width="1160" height="140" style="fill: url(&quot;#f5a&quot;); stroke: currentcolor; stroke-width: 2.4;"/>
         <text x="160" y="428" fill="currentColor" style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 80px;">48,009</text>
         <text x="520" y="388" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 30px;">the dataset says phishing</text>
-        <text x="520" y="428" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 30px; opacity: 0.65;">the feeds say benign</text>
+        <text x="520" y="428" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 30px; opacity: 0.65;">PhishStorm says benign</text>
 
         <rect x="120" y="490" width="1157" height="140" style="fill: url(&quot;#f5b&quot;); stroke: currentcolor; stroke-width: 2.4;"/>
         <text x="160" y="588" fill="currentColor" style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 80px;">47,903</text>
         <text x="520" y="548" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 30px;">the dataset says benign</text>
-        <text x="520" y="588" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 30px; opacity: 0.65;">the feeds say phishing</text>
+        <text x="520" y="588" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 30px; opacity: 0.65;">PhishStorm says phishing</text>
 
         <path d="M1280,306 V330 M1277,630 V654" style="stroke: currentcolor; stroke-width: 1.6;"/>
         <text x="1320" y="420" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 26px;">the two ends</text>
@@ -38,7 +38,7 @@
         <text x="1320" y="550" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 26px; opacity: 0.6;">URLs · 0.22%</text>
 
         <text x="120" y="736" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 30px; font-weight: 600;">Noise leans one way. A swap is symmetric.</text>
-        <text x="120" y="782" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 26px; opacity: 0.7;">95,912 of the overlapping URLs disagree with the feeds: 48,009 in one direction,</text>
+        <text x="120" y="782" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 26px; opacity: 0.7;">95,912 of the overlapping URLs have opposite labels: 48,009 in one direction,</text>
         <text x="120" y="816" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 26px; opacity: 0.7;">47,903 in the other — a difference of 106 URLs, or 0.22% of either side.</text>
         <text x="120" y="850" fill="currentColor" style="font-family: &quot;Instrument Sans&quot;, sans-serif; font-size: 26px; opacity: 0.7;">Honest-but-noisy labelling produces one-directional bias, not this.</text>
       </svg>

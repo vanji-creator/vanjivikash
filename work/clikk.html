@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Clikk — Vanchi Vikash P M</title>
 <link rel="canonical" href="https://vanjivikash.vercel.app/work/clikk.html"/>
-<meta name="description" content="A Chrome extension that screens links for phishing and malware on-device. 98.6% accuracy at 0.3% false positives under domain-grouped evaluation — and the fine-tuned transformer I threw away to get there."/>
+<meta name="description" content="A Chrome extension that screens links for phishing and malware on-device. 98.6% accuracy at 0.3% false positives under hostname-grouped evaluation — and the fine-tuned transformer I threw away to get there."/>
 <script>
 try {
   var t = localStorage.getItem("ledger.theme");
@@ -102,7 +102,7 @@ try {
         <p>I fine-tuned SecureBERT first, because that is what you reach for. It scored well and it was wrong. Audited properly, it had learned shortcuts in the dataset rather than anything about URL structure, and it degraded on domains it had never seen — which is the only condition that matters for a link scanner.</p>
 
         <aside class="note">
-          <p>Evaluation is domain-grouped, so no domain appears on both sides of the split. URL datasets leak by host, and an ungrouped split flatters you.</p>
+          <p>Evaluation is grouped by hostname, so no hostname appears on both sides of the split. URL datasets leak by host, and an ungrouped split flatters you.</p>
         </aside>
 
         <div class="table-wrap wide">
@@ -134,22 +134,22 @@ try {
 
         <p>"Suspicious" is a post-hoc probability band between 0.30 and 0.70, not a training label — so model uncertainty fails safe to <em>be careful</em>, never to a confident guess.</p>
 
-        <h2 id="poisoned">The dataset was poisoned</h2>
+        <h2 id="poisoned">Two datasets that disagreed on almost every label</h2>
 
-        <p>Auditing the public training data against primary threat feeds turned up label swaps at a scale that could not be noise, in a Kaggle dataset used across dozens of public notebooks. It is provable by arithmetic: almost all of its overlap with trusted feeds disagreed, and disagreed symmetrically.</p>
+        <p>Before training, I cross-checked a Kaggle malicious-URL dataset used across dozens of public notebooks against a second public dataset, PhishStorm. Of the URLs that appear in both, almost all carry opposite labels, and the disagreement is almost perfectly symmetric. Random labelling mistakes lean one way; a split this even means one dataset's labels are inverted. Comparing two datasets cannot tell you which one, so I trusted neither.</p>
 
         <aside class="note">
           <span class="note__value">48,009 / 47,903</span>
-          <p>Phishing relabelled benign, and benign relabelled phishing. A symmetric swap that large is not error — it is a corrupted file that a lot of people trained on.</p>
+          <p>Phishing in one dataset and benign in the other, and the reverse. Noise leans one way. A split this even does not.</p>
         </aside>
 
-        <p>I documented the forensics and rebuilt the training set from primary sources: URLhaus, OpenPhish and ThreatFox.</p>
+        <p>I documented the analysis and rebuilt the training set from primary threat feeds: URLhaus, OpenPhish and ThreatFox.</p>
       </div>
 
       <figure class="wide">
         <img class="diagram" src="/assets/clikk-forensics.svg" width="1616" height="909" loading="lazy" decoding="async"
-             alt="Label-swap forensics on a widely used public Kaggle malicious-URL dataset, cross-checked against URLhaus, OpenPhish and ThreatFox. Of the URLs that appear in both, about 99.99% disagree with the feeds and only about 0.01% agree. The disagreement splits into two near-identical bars: 48,009 URLs the dataset calls phishing and the feeds call benign, and 47,903 the dataset calls benign and the feeds call phishing. The two ends differ by 106 URLs, or 0.22% of either side. The closing note reads: noise leans one way, a swap is symmetric — honest-but-noisy labelling produces one-directional bias, not this."/>
-        <figcaption>Why it reads as corruption rather than noise: the disagreement is almost perfectly symmetric.</figcaption>
+             alt="Label-disagreement analysis of a widely used public Kaggle malicious-URL dataset, cross-checked against a second public dataset, PhishStorm. Of the URLs that appear in both, about 99.99% carry opposite labels and only about 0.01% agree. The disagreement splits into two near-identical bars: 48,009 URLs the Kaggle dataset calls phishing and PhishStorm calls benign, and 47,903 the Kaggle dataset calls benign and PhishStorm calls phishing. The two ends differ by 106 URLs, or 0.22% of either side. The closing note reads: noise leans one way, a swap is symmetric — honest-but-noisy labelling produces one-directional bias, not this."/>
+        <figcaption>Why it reads as inverted labels rather than noise: the disagreement is almost perfectly symmetric.</figcaption>
       </figure>
 
       <div class="column">
