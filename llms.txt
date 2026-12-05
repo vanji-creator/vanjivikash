@@ -73,6 +73,17 @@
   confidence is uncalibrated and the interface says so. Stack: Python, FastAPI,
   sentence-transformers, LaBSE, Next.js, TypeScript.
 
+- Seva Mesai (Oct 2026): Tamil-first document-AI desk for a Tahsildar's office (patta
+  name transfers and citizen grievances). Sarvam Document AI classifies and extracts
+  every attached document; deterministic code cross-checks each fact against the
+  government record; sarvam-105b then explains the findings and drafts a Tamil/English
+  reply with schema-validated output, and a guard stops it suggesting approval for any
+  case the rules flagged. Evaluation: 5 extraction pipelines x 7 document conditions on
+  synthetic deeds (field and decision accuracy, latency, cost); English-script names were
+  the weak spot. 45 Vitest tests. Stack: Next.js, TypeScript, PostgreSQL (Drizzle).
+  Live (fictional data): https://seva-mesai.vercel.app
+  Source: https://github.com/vanji-creator/seva-mesai
+
 - Clikk (2026): A published Chrome extension (Manifest V3) that checks links for phishing
   and malware before you click, with the classifier running entirely on-device. Layered
   scan pipeline keeps almost all verdicts local: in-memory cache -> daily-refreshed
