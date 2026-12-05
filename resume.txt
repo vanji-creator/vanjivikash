@@ -13,7 +13,7 @@ SUMMARY
 
 EXPERIENCE
   Centre for Development of Advanced Computing (C-DAC), Chennai
-  Project Associate — Software Engineer · Jul 2024 – Present
+  Software Engineer / AI Engineer · Jul 2024 – Present
   - Built the Python/FastAPI backend for the Supply Order Monitoring Portal, a national
     system serving 2,500+ users, including the analytics layer for delivery-delay
     prediction, demand forecasting and defaulter identification.

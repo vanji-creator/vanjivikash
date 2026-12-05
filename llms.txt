@@ -16,7 +16,7 @@
 - LeetCode: https://leetcode.com/u/vanjivikash
 
 ## Current role
-- Title: Project Associate — Software Engineer
+- Title: Software Engineer / AI Engineer
 - Org: Centre for Development of Advanced Computing (C-DAC), Chennai
 - Start: July 2024
 - Scope: Python/FastAPI backend and analytics layer for the Supply Order Monitoring
