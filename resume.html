@@ -108,6 +108,44 @@ try {
       <div class="cv">
         <div class="cv__block">
           <div class="cv__head">
+            <span class="cv__what">Whygraph</span>
+            <span class="cv__when">Dec 2026 · solo</span>
+          </div>
+          <p class="cv__where">Decision memory for coding agents · JavaScript, Atlassian Forge, MCP, Jira, Confluence and Bitbucket APIs · submitted to Atlassian Codegeist 2026 · <a class="link" href="https://bitbucket.org/vanji2/whygraph" target="_blank" rel="noopener">source</a></p>
+          <ul class="cv__list">
+            <li>Built an Atlassian Forge app and MCP server with 12 tools that give coding agents (Claude Code, Cursor) a team's past decisions from Jira, Confluence and Bitbucket before they write code, each with its exact quote and source link.</li>
+            <li>Safe agent writes: the user confirms before anything is saved, retries create no duplicates, and a person's correction always beats an agent's label. Jira and Confluence are read with the asking user's own permissions.</li>
+            <li>172 automated end-to-end and history checks.</li>
+          </ul>
+        </div>
+
+        <div class="cv__block">
+          <div class="cv__head">
+            <span class="cv__what">Campaign Planner Agent</span>
+            <span class="cv__when">Dec 2026 · solo</span>
+          </div>
+          <p class="cv__where">HackerRank Orchestrate · Python, tool calling, GLM-5.3 Flash, DeepSeek V4.1 Flash, SQLite · <a class="link" href="https://github.com/vanji-creator/marketing-agent" target="_blank" rel="noopener">source</a></p>
+          <ul class="cv__list">
+            <li>Ranked 154 of 4,459 (top 3.5%) in a 24-hour AI agent contest.</li>
+            <li>LLM agent with 11 tools that plans ad budgets for 500 client requests: the model decides, code does the arithmetic and rejects any plan that breaks a hard limit, and a second model reviews cases with ad images or video.</li>
+            <li>Wrote an evaluator that recomputes metrics and limits for every plan, traced every model call, and kept the final plans at about ₹0.40 per request.</li>
+          </ul>
+        </div>
+
+        <div class="cv__block">
+          <div class="cv__head">
+            <span class="cv__what">Local AI Spreadsheet Agent</span>
+            <span class="cv__when">2026 · in progress</span>
+          </div>
+          <p class="cv__where">Python, MLX, Gemma 4 E4B, Outlines, LibreOffice (UNO), FastAPI, React, TypeScript</p>
+          <ul class="cv__list">
+            <li>Building a Mac spreadsheet app with a local 4B LLM agent that plans each step, calls 15 schema-constrained tools on a hidden LibreOffice engine, reads the results and decides the next action; every change is previewed for Accept or Reject.</li>
+            <li>Built a 60-task agent evaluation graded on the real engine; raised passes from 20/60 to 47/60 with a loop guard, an LLM reviewer and a thinking-mode retry.</li>
+          </ul>
+        </div>
+
+        <div class="cv__block">
+          <div class="cv__head">
             <span class="cv__what">Kural RAG</span>
             <span class="cv__when">2026 · solo</span>
           </div>
@@ -170,8 +208,8 @@ try {
           <tbody>
             <tr><td class="rowhead">ML &amp; retrieval</td><td>PyTorch, HuggingFace Transformers, sentence-transformers, scikit-learn, NumPy, LaBSE, cross-encoder reranking, BM25, HyDE, hybrid dense + sparse retrieval, RAG pipelines, embeddings, fine-tuning</td></tr>
             <tr><td class="rowhead">Evaluation</td><td>Evaluation harness design, recall@k / precision@k, MRR, McNemar's exact test, ablation studies, data-leakage auditing, calibration analysis</td></tr>
-            <tr><td class="rowhead">LLMs</td><td>Sarvam, Google Gemini, Qwen3, llama.cpp, prompt engineering, response caching, cost benchmarking</td></tr>
-            <tr><td class="rowhead">Languages</td><td>Python, TypeScript, JavaScript (ES6+), SQL</td></tr>
+            <tr><td class="rowhead">LLMs</td><td>LLM agents, tool calling, MCP servers, guardrails, constrained output, MLX, Sarvam, Google Gemini, Qwen3, llama.cpp, prompt engineering, response caching, cost benchmarking</td></tr>
+            <tr><td class="rowhead">Languages</td><td>Python, C++, Java, TypeScript, JavaScript (ES6+), SQL</td></tr>
             <tr><td class="rowhead">Backend &amp; data</td><td>FastAPI, Uvicorn, Node.js, REST API design, PostgreSQL, SQL, Firebase, WebSockets (Socket.IO)</td></tr>
             <tr><td class="rowhead">Frontend</td><td>React.js, Next.js 15, Redux Toolkit, Tailwind CSS, TypeScript</td></tr>
             <tr><td class="rowhead">Production engineering</td><td>Docker, CI/CD, Git, Linux, structured JSONL logging, distributed request tracing, circuit breakers, graceful degradation, GCP, Vercel</td></tr>

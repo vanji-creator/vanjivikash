@@ -46,9 +46,9 @@
   RAG pipelines, embeddings
 - Evaluation: harness design, recall@k / precision@k, MRR, McNemar's exact test,
   ablation studies, data-leakage auditing, calibration analysis
-- LLMs: Sarvam, Google Gemini, Qwen3, llama.cpp, prompt engineering, response caching,
+- LLMs: agents, tool calling, MCP servers, guardrails, MLX, Sarvam, Google Gemini, Qwen3, llama.cpp, prompt engineering, response caching,
   cost benchmarking
-- Languages: Python, TypeScript, JavaScript (ES6+), SQL
+- Languages: Python, C++, Java, TypeScript, JavaScript (ES6+), SQL
 - Backend & data: FastAPI, Uvicorn, Node.js, REST API design, PostgreSQL, Firebase,
   WebSockets (Socket.IO)
 - Frontend: React.js, Next.js 15, Redux Toolkit, Tailwind CSS, TypeScript
@@ -58,6 +58,31 @@
   secret-handling audits
 
 ## Projects
+
+- Whygraph (Dec 2026): Built an Atlassian Forge app and MCP server with 12 tools that
+  give coding agents (Claude Code, Cursor) a team's past decisions from Jira, Confluence
+  and Bitbucket before they write code, each with its exact quote and source link. Safe
+  agent writes: the user confirms before anything is saved, retries create no
+  duplicates, and a person's correction always beats an agent's label. Jira and
+  Confluence are read with the asking user's own permissions. 172 automated end-to-end
+  and history checks. Submitted to Atlassian Codegeist 2026; results are not out yet.
+  Source: https://bitbucket.org/vanji2/whygraph
+
+- Campaign Planner Agent (Dec 2026): Built for HackerRank Orchestrate. Ranked 154 of
+  4,459 (top 3.5%) in a 24-hour AI agent contest. LLM agent with 11 tools that plans ad
+  budgets for 500 client requests: the model decides, code does the arithmetic and
+  rejects any plan that breaks a hard limit, and a second model reviews cases with ad
+  images or video. Wrote an evaluator that recomputes metrics and limits for every plan,
+  traced every model call, and kept the final plans at about ₹0.40 per request. The
+  author's evaluator passed 484 of 500 plans; it was written beside the agent, so it is
+  not an independent score. Source: https://github.com/vanji-creator/marketing-agent
+
+- Local AI Spreadsheet Agent (2026, in progress): Building a Mac spreadsheet app with a
+  local 4B LLM agent that plans each step, calls 15 schema-constrained tools on a hidden
+  LibreOffice engine, reads the results and decides the next action; every change is
+  previewed for Accept or Reject. Built a 60-task agent evaluation graded on the real
+  engine; raised passes from 20/60 to 47/60 with a loop guard, an LLM reviewer and a
+  thinking-mode retry.
 
 - Kural RAG (2026): Cross-lingual retrieval over classical Tamil. Answers plain-English,
   Tamil or Thanglish questions from the 1,330 verses of the Thirukkural and cites the

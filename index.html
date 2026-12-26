@@ -107,7 +107,7 @@ try {
     </nav>
 
     <p class="ident__label">Currently</p>
-    <p class="ident__now">A new project, shared when it is ready. Last finished: <a class="link" href="/work/kural-rag.html">Kural RAG</a>.</p>
+    <p class="ident__now">A spreadsheet agent that runs on a local model. Last finished: <a class="link" href="https://bitbucket.org/vanji2/whygraph" target="_blank" rel="noopener">Whygraph</a>.</p>
 
     <div class="ident__links">
       <a href="https://github.com/vanji-creator" target="_blank" rel="noopener">GitHub</a>
@@ -183,6 +183,52 @@ try {
 
     <section class="section section--ruled" id="work">
       <p class="kicker">Selected work</p>
+
+      <a class="work__item" href="https://bitbucket.org/vanji2/whygraph" target="_blank" rel="noopener">
+        <div class="work__head">
+          <span class="work__title">Whygraph</span>
+          <span class="work__sub">Team decisions, for coding agents</span>
+        </div>
+        <p class="work__blurb">Coding agents write a lot of code without knowing what the team already decided. Whygraph is an Atlassian Forge app and MCP server that gathers decisions from Jira, Confluence and Bitbucket and hands them to the agent before it plans or edits. It never judges: every answer carries the exact words and a link to where they were said. Submitted to Atlassian Codegeist 2026.</p>
+        <div class="evidence">
+          <div>
+            <p class="evidence__k">Who decides</p>
+            <p class="evidence__v">The person. A correction made by a person always beats a label from an agent</p>
+          </div>
+          <div>
+            <p class="evidence__k">What an agent can do</p>
+            <p class="evidence__v">12 MCP tools; the user confirms before anything is saved, and a retry never saves twice</p>
+          </div>
+          <div>
+            <p class="evidence__k">Tests</p>
+            <p class="evidence__v">172 end-to-end and history checks, run against a fake Jira, Confluence and Bitbucket</p>
+          </div>
+        </div>
+        <span class="work__more">Read the source →</span>
+      </a>
+
+      <a class="work__item" href="https://github.com/vanji-creator/marketing-agent" target="_blank" rel="noopener">
+        <div class="work__head">
+          <span class="work__title">Campaign Planner</span>
+          <span class="work__sub">HackerRank Orchestrate, December 2026</span>
+        </div>
+        <p class="work__blurb">Ranked 154 of 4,459 in a 24-hour contest to build an AI agent. Mine reads a client's reports, works out which ads pass the limits, and splits the budget across 500 requests. The model makes every decision; code does the arithmetic and rejects any plan that breaks a hard limit. Cases with ad images or video get a second opinion from another model.</p>
+        <div class="evidence">
+          <div>
+            <p class="evidence__k">Where it placed</p>
+            <p class="evidence__v">154 of 4,459 — the top 3.5%</p>
+          </div>
+          <div>
+            <p class="evidence__k">What I would not claim</p>
+            <p class="evidence__v">My own evaluator passed 484 of 500 plans, but I wrote it beside the agent, so it is not an independent score</p>
+          </div>
+          <div>
+            <p class="evidence__k">Cost of running it</p>
+            <p class="evidence__v">About ₹0.40 per request, over 500 requests</p>
+          </div>
+        </div>
+        <span class="work__more">Read the source →</span>
+      </a>
 
       <a class="work__item" href="/work/kural-rag.html">
         <div class="work__head">

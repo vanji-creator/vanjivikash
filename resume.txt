@@ -35,6 +35,36 @@ EXPERIENCE
     integrity manifest of the 28K-file codebase for audit.
 
 PROJECTS
+  Whygraph — Decision Memory for AI Coding Agents · Dec 2026
+  JavaScript, Atlassian Forge, MCP, Jira / Confluence / Bitbucket APIs
+  Submitted to Atlassian Codegeist 2026 · bitbucket.org/vanji2/whygraph
+  - Built an Atlassian Forge app and MCP server with 12 tools that give coding agents
+    (Claude Code, Cursor) a team's past decisions from Jira, Confluence and Bitbucket
+    before they write code, each with its exact quote and source link.
+  - Safe agent writes: the user confirms before anything is saved, retries create no
+    duplicates, and a person's correction always beats an agent's label. Jira and
+    Confluence are read with the asking user's own permissions.
+  - 172 automated end-to-end and history checks.
+
+  Campaign Planner Agent — HackerRank Orchestrate · Dec 2026
+  Python, tool calling, GLM-5.3 Flash, DeepSeek V4.1 Flash, SQLite
+  github.com/vanji-creator/marketing-agent
+  - Ranked 154 of 4,459 (top 3.5%) in a 24-hour AI agent contest.
+  - LLM agent with 11 tools that plans ad budgets for 500 client requests: the model
+    decides, code does the arithmetic and rejects any plan that breaks a hard limit,
+    and a second model reviews cases with ad images or video.
+  - Wrote an evaluator that recomputes metrics and limits for every plan, traced every
+    model call, and kept the final plans at about ₹0.40 per request.
+
+  Local AI Spreadsheet Agent · In progress, 2026
+  Python, MLX, Gemma 4 E4B, Outlines, LibreOffice (UNO), FastAPI, React, TypeScript
+  - Building a Mac spreadsheet app with a local 4B LLM agent that plans each step,
+    calls 15 schema-constrained tools on a hidden LibreOffice engine, reads the
+    results and decides the next action; every change is previewed for Accept or
+    Reject.
+  - Built a 60-task agent evaluation graded on the real engine; raised passes from
+    20/60 to 47/60 with a loop guard, an LLM reviewer and a thinking-mode retry.
+
   Kural RAG — Cross-Lingual Retrieval over Classical Tamil
   Python, sentence-transformers, LaBSE, FastAPI, Next.js, TypeScript
   - Answers plain-English questions from 1,330 classical Tamil verses and cites the
@@ -90,9 +120,10 @@ SKILLS
   Evaluation          Evaluation harness design, recall@k / precision@k, MRR,
                       McNemar's exact test, ablation studies, data-leakage auditing,
                       calibration analysis
-  LLMs                Sarvam, Google Gemini, Qwen3, llama.cpp, prompt engineering,
+  LLMs                LLM agents, tool calling, MCP servers, guardrails, MLX,
+                      Sarvam, Google Gemini, Qwen3, llama.cpp, prompt engineering,
                       response caching, cost benchmarking
-  Languages           Python, TypeScript, JavaScript (ES6+), SQL
+  Languages           Python, C++, Java, TypeScript, JavaScript (ES6+), SQL
   Backend & Data      FastAPI, Uvicorn, Node.js, REST API design, PostgreSQL, SQL,
                       Firebase, WebSockets (Socket.IO)
   Frontend            React.js, Next.js 15, Redux Toolkit, Tailwind CSS, TypeScript
