@@ -38,13 +38,16 @@ PROJECTS
   Whygraph — Decision Memory for AI Coding Agents · Dec 2026
   JavaScript, Atlassian Forge, MCP, Jira / Confluence / Bitbucket APIs
   Submitted to Atlassian Codegeist 2026 · bitbucket.org/vanji2/whygraph
-  - Built an Atlassian Forge app and MCP server with 12 tools that give coding agents
-    (Claude Code, Cursor) a team's past decisions from Jira, Confluence and Bitbucket
-    before they write code, each with its exact quote and source link.
+  - Designed and shipped, solo in 4 days and directing Claude Code for the
+    implementation, an Atlassian Forge app and MCP server with 12 tools that give
+    coding agents a team's past decisions from Jira, Confluence and Bitbucket before
+    they write code, each with its exact quote and source link.
   - Safe agent writes: the user confirms before anything is saved, retries create no
     duplicates, and a person's correction always beats an agent's label. Jira and
     Confluence are read with the asking user's own permissions.
-  - 172 automated end-to-end and history checks.
+  - Ranking changes moved a critical team rule from 32nd to 1st for a conflicting
+    plan; a 16-item history lookup went from 40 s to 3.5–6.5 s. 2.6 s median over 87
+    live tool calls; 224 automated checks on made-up data.
 
   Campaign Planner Agent — HackerRank Orchestrate · Dec 2026
   Python, tool calling, GLM-5.3 Flash, DeepSeek V4.1 Flash, SQLite
