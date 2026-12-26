@@ -23,7 +23,7 @@
    ========================================================================= */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: only light;   /* white for everyone, even on a dark-mode device; the lamp changes it */
 
   /* Pure white ground, pure black ink — 21:1, the maximum. No warm tint and
      no near-black: the grounds are #fff and #000 exactly. Everything
@@ -62,6 +62,7 @@
 
 /* 1d's dark treatment, kept as a real theme rather than a separate page. */
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --paper:  #000000;
   --raise:  #0e0e0e;
   --ink:    #ffffff;
